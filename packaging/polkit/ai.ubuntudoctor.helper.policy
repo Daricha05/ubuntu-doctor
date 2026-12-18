@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>Ubuntu Doctor AI</vendor>
+  <action id="ai.ubuntudoctor.helper">
+    <description>Run an approved Ubuntu Doctor AI maintenance action</description>
+    <description xml:lang="fr">Exécuter une action de maintenance approuvée par Ubuntu Doctor AI</description>
+    <message>Authentication is required to run the maintenance action you approved</message>
+    <message xml:lang="fr">Une authentification est requise pour exécuter l'action de maintenance que vous avez approuvée</message>
+    <icon_name>ubuntu-doctor-ai</icon_name>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <!-- auth_admin (et non auth_admin_keep) : mot de passe demandé à chaque action -->
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/ubuntu-doctor-ai/ubuntu-doctor-helper</annotate>
+  </action>
+</policyconfig>

@@ -1,0 +1,29 @@
+[package]
+name = "ubuntu-doctor-desktop"
+version = "0.2.0"
+description = "Ubuntu Doctor AI — application desktop"
+edition = "2021"
+rust-version = "1.77"
+license = "LicenseRef-Proprietary"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+getrandom = "0.3"
+
+[features]
+# Activée par `tauri build` et par packaging/build-deb.sh : l'interface est embarquée
+# dans le binaire au lieu d'être chargée depuis le serveur Vite de développement.
+custom-protocol = ["tauri/custom-protocol"]
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

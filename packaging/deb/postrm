@@ -1,0 +1,9 @@
+#!/bin/sh
+set -e
+# Les données utilisateur (~/.local/share/ubuntu-doctor-ai) ne sont JAMAIS supprimées
+# par une mise à jour. Pour les effacer : Paramètres > « Supprimer toutes les données
+# locales » avant la désinstallation, ou : rm -rf ~/.local/share/ubuntu-doctor-ai
+if [ "$1" = "purge" ]; then
+  echo "Ubuntu Doctor AI : les données utilisateur restent dans ~/.local/share/ubuntu-doctor-ai (à supprimer manuellement si souhaité)."
+fi
+exit 0

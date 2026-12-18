@@ -1,0 +1,9 @@
+#!/usr/bin/python3 -sE
+# Lanceur du moteur local : dépendances embarquées dans /usr/lib/ubuntu-doctor-ai/site.
+# -s -E : ignore le site utilisateur et les variables PYTHON* (pas de détournement de chemin).
+import sys
+
+sys.path.insert(0, "/usr/lib/ubuntu-doctor-ai/site")
+from app.__main__ import main  # noqa: E402
+
+sys.exit(main())

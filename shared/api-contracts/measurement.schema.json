@@ -1,0 +1,80 @@
+{
+  "$defs": {
+    "CollectStatus": {
+      "enum": [
+        "ok",
+        "unavailable",
+        "permission_denied",
+        "timeout",
+        "error"
+      ],
+      "title": "CollectStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Contrat de collecte normalisé (CDC §6.1).",
+  "properties": {
+    "collector_id": {
+      "title": "Collector Id",
+      "type": "string"
+    },
+    "component": {
+      "title": "Component",
+      "type": "string"
+    },
+    "metric": {
+      "title": "Metric",
+      "type": "string"
+    },
+    "value": {
+      "default": null,
+      "title": "Value"
+    },
+    "unit": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Unit"
+    },
+    "source": {
+      "title": "Source",
+      "type": "string"
+    },
+    "collected_at": {
+      "format": "date-time",
+      "title": "Collected At",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/CollectStatus",
+      "default": "ok"
+    },
+    "quality": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Quality"
+    }
+  },
+  "required": [
+    "collector_id",
+    "component",
+    "metric",
+    "source"
+  ],
+  "title": "Measurement",
+  "type": "object"
+}

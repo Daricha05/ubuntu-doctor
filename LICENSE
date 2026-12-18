@@ -1,0 +1,9 @@
+Ubuntu Doctor AI
+Copyright (c) 2026 Dev Professionnel — RAHERIMANA Toky. Tous droits réservés.
+
+La licence définitive du produit reste à confirmer (CDC, Annexe C).
+En attendant, aucune autorisation d'utilisation, de copie, de modification
+ou de distribution n'est accordée sans l'accord écrit du titulaire.
+
+Composants tiers : voir les licences respectives des dépendances
+(FastAPI, Pydantic, Uvicorn, httpx, psutil, ReportLab, React, Tauri…).

@@ -1,0 +1,12 @@
+node_modules/
+apps/desktop/dist/
+apps/desktop/src-tauri/target/
+apps/desktop/src-tauri/gen/
+dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+backend/.venv/
+.env
+.env.local
+*.sqlite3

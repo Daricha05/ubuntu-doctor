@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Ubuntu Doctor AI
+GenericName=System diagnostics
+GenericName[fr]=Diagnostic système
+Comment=Diagnose hardware and software health with evidence-backed recommendations
+Comment[fr]=Diagnostic matériel et logiciel avec preuves et recommandations
+Exec=ubuntu-doctor-ai
+Icon=ubuntu-doctor-ai
+Terminal=false
+Categories=System;Monitor;Utility;
+Keywords=diagnostic;smart;temperature;health;maintenance;santé;
+StartupWMClass=ubuntu-doctor-desktop

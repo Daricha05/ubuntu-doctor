@@ -1,0 +1,19 @@
+Package: ubuntu-doctor-ai
+Version: @VERSION@
+Section: utils
+Priority: optional
+Architecture: @ARCH@
+Maintainer: Dev Professionnel <contact@example.invalid>
+Depends: python3 (>= @PYMIN@), libwebkit2gtk-4.1-0, libgtk-3-0, pkexec | policykit-1, util-linux, iproute2, systemd
+Recommends: smartmontools, lm-sensors, pciutils, usbutils, nvme-cli, ufw, iputils-ping
+Suggests: ollama
+Installed-Size: @SIZE@
+Homepage: https://example.invalid/ubuntu-doctor-ai
+Description: diagnostic et maintenance assistée pour Ubuntu
+ Ubuntu Doctor AI analyse l'état matériel et logiciel de la machine
+ (stockage/SMART, CPU, mémoire, thermique, batterie, système, réseau,
+ sécurité de base), relie chaque constat à des preuves datées et sourcées
+ et propose des recommandations hiérarchisées.
+ .
+ Les diagnostics fonctionnent hors ligne et en lecture seule. L'assistance
+ IA (locale ou cloud) est facultative et n'exécute jamais de commande.

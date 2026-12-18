@@ -1,0 +1,101 @@
+{
+  "$defs": {
+    "AIExplanation": {
+      "additionalProperties": false,
+      "properties": {
+        "finding_id": {
+          "title": "Finding Id",
+          "type": "string"
+        },
+        "explanation": {
+          "maxLength": 2000,
+          "title": "Explanation",
+          "type": "string"
+        },
+        "facts": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 10,
+          "title": "Facts",
+          "type": "array"
+        },
+        "possible_causes": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 10,
+          "title": "Possible Causes",
+          "type": "array"
+        },
+        "complementary_tests": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 10,
+          "title": "Complementary Tests",
+          "type": "array"
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Evidence Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "finding_id",
+        "explanation"
+      ],
+      "title": "AIExplanation",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "summary": {
+      "maxLength": 4000,
+      "title": "Summary",
+      "type": "string"
+    },
+    "explanations": {
+      "items": {
+        "$ref": "#/$defs/AIExplanation"
+      },
+      "maxItems": 50,
+      "title": "Explanations",
+      "type": "array"
+    },
+    "cross_findings": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 10,
+      "title": "Cross Findings",
+      "type": "array"
+    },
+    "missing_data": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 20,
+      "title": "Missing Data",
+      "type": "array"
+    },
+    "cited_findings": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 50,
+      "title": "Cited Findings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "summary"
+  ],
+  "title": "AIResult",
+  "type": "object"
+}

@@ -1,0 +1,60 @@
+#!/bin/sh
+# Ubuntu Doctor AI — helper privilégié (exécuté via pkexec / Polkit).
+#
+# Surface d'attaque minimale : une liste blanche FERMÉE d'actions, des paramètres
+# revalidés ici (défense en profondeur, indépendamment du moteur), aucune
+# opération destructive (partitions, formatage, firmware).
+set -eu
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+LC_ALL=C
+export PATH LC_ALL
+umask 022
+
+die() { echo "ubuntu-doctor-helper: $*" >&2; exit 64; }
+
+[ "$(id -u)" -eq 0 ] || die "doit être lancé via pkexec"
+action="${1:-}"
+
+case "$action" in
+  apt-clean)
+    [ $# -eq 1 ] || die "arguments inattendus"
+    exec apt-get clean
+    ;;
+  journal-vacuum)
+    [ $# -eq 2 ] || die "usage : journal-vacuum <jours>"
+    days="$2"
+    case "$days" in ''|*[!0-9]*) die "nombre de jours invalide" ;; esac
+    [ "$days" -ge 7 ] && [ "$days" -le 90 ] || die "jours hors plage 7..90"
+    exec journalctl --vacuum-time="${days}d"
+    ;;
+  restart-unit)
+    [ $# -eq 2 ] || die "usage : restart-unit <unité>"
+    unit="$2"
+    case "$unit" in -*) die "unité invalide" ;; esac
+    printf '%s' "$unit" | grep -Eq '^[A-Za-z0-9@._-]{1,128}\.(service|mount|socket|timer|path)$' || die "unité invalide"
+    systemctl is-failed --quiet -- "$unit" || die "seules les unités en échec peuvent être redémarrées"
+    exec systemctl restart -- "$unit"
+    ;;
+  dpkg-configure)
+    [ $# -eq 1 ] || die "arguments inattendus"
+    DEBIAN_FRONTEND=noninteractive
+    export DEBIAN_FRONTEND
+    exec dpkg --configure -a
+    ;;
+  enable-ufw)
+    [ $# -eq 1 ] || die "arguments inattendus"
+    command -v ufw >/dev/null 2>&1 || die "ufw n'est pas installé"
+    # Ne pas couper un accès SSH distant en cours d'utilisation.
+    if ss -H -tln 2>/dev/null | grep -Eq ':22[[:space:]]'; then
+      ufw allow OpenSSH >/dev/null 2>&1 || ufw allow 22/tcp >/dev/null
+    fi
+    exec ufw --force enable
+    ;;
+  apt-update)
+    [ $# -eq 1 ] || die "arguments inattendus"
+    exec apt-get update
+    ;;
+  *)
+    die "action non autorisée : '$action'"
+    ;;
+esac

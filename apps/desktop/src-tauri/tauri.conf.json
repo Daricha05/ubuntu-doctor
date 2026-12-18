@@ -1,0 +1,40 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Ubuntu Doctor AI",
+  "version": "0.2.0",
+  "identifier": "ai.ubuntudoctor.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://127.0.0.1:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Ubuntu Doctor AI",
+        "width": 1280,
+        "height": 820,
+        "minWidth": 960,
+        "minHeight": 640
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost http://127.0.0.1:* ws://127.0.0.1:*; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["deb"],
+    "category": "Utility",
+    "shortDescription": "Diagnostic et maintenance assistée pour Ubuntu",
+    "longDescription": "Ubuntu Doctor AI analyse l'état matériel et logiciel d'un ordinateur Ubuntu, relie chaque constat à des preuves et propose des recommandations hiérarchisées. Fonctionne hors ligne ; IA facultative.",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.png"],
+    "linux": {
+      "deb": {
+        "depends": ["python3 (>= 3.10)", "python3-venv", "smartmontools", "lm-sensors", "pciutils", "usbutils", "iproute2", "pkexec"],
+        "files": {}
+      }
+    }
+  }
+}
